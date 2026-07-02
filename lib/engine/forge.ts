@@ -221,8 +221,9 @@ function updateWords(p) {
     const x = Math.cos(ang) * Rx * rMul;
     const y = -Math.sin(ang) * Ry * rMul;
 
-    const op = RM ? 1 : clamp(Math.min(u, 1 - u) / 0.2);
-    const s = lerp(0.82, 1.06, Math.sin(clamp(u) * Math.PI));
+    // kept deliberately quiet so the sculpture stays the hero
+    const op = (RM ? 1 : clamp(Math.min(u, 1 - u) / 0.2)) * 0.8;
+    const s = lerp(0.86, 1.02, Math.sin(clamp(u) * Math.PI));
     const blur = RM ? 0 : (1 - Math.sin(clamp(u) * Math.PI)) * 5;
 
     w.style.opacity = op.toFixed(3);

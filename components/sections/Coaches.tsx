@@ -1,56 +1,38 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
-
-const SCENES = [
-  {
-    accent: "#fdd630",
-    img: "/images/73.webp",
-    grade:
-      "radial-gradient(70% 90% at 62% 42%, rgba(253,214,48,.22), transparent 55%), linear-gradient(120deg, rgba(0,0,0,.86) 8%, rgba(0,0,0,.25) 46%, rgba(0,0,0,.72) 100%)",
-  },
-  {
-    accent: "#5ec8ff",
-    img: "/images/50.webp",
-    grade:
-      "radial-gradient(70% 90% at 60% 42%, rgba(94,200,255,.22), transparent 55%), linear-gradient(120deg, rgba(0,0,0,.86) 8%, rgba(0,4,12,.25) 46%, rgba(0,4,14,.74) 100%)",
-  },
-  {
-    accent: "#ff5a4d",
-    img: "/images/42.webp",
-    grade:
-      "radial-gradient(70% 90% at 62% 42%, rgba(255,90,77,.22), transparent 55%), linear-gradient(120deg, rgba(0,0,0,.86) 8%, rgba(14,0,0,.28) 46%, rgba(16,0,0,.74) 100%)",
-  },
-  {
-    accent: "#3fe0a0",
-    img: "/images/104.webp",
-    grade:
-      "radial-gradient(70% 90% at 60% 42%, rgba(63,224,160,.2), transparent 55%), linear-gradient(120deg, rgba(0,0,0,.86) 8%, rgba(0,12,8,.28) 46%, rgba(0,14,9,.74) 100%)",
-  },
-];
 
 const COACHES = [
   {
-    ghost: "01",
+    no: "01",
+    accent: "#fdd630",
+    img: "/images/73.webp",
     role: "Coaching · Strength",
     name: "The Strength Coach",
     spec: "Barbells · Platforms · Powerlifting",
     line: "Build the base everything else stands on. Heavy, precise, relentless.",
   },
   {
-    ghost: "02",
+    no: "02",
+    accent: "#5ec8ff",
+    img: "/images/50.webp",
     role: "Coaching · Conditioning",
     name: "The Conditioning Coach",
     spec: "Rowing · Intervals · Engine",
     line: "Find another gear. We build engines that refuse to quit.",
   },
   {
-    ghost: "03",
+    no: "03",
+    accent: "#ff5a4d",
+    img: "/images/42.webp",
     role: "Coaching · Hyrox",
     name: "The Hyrox Coach",
     spec: "Functional · Competition · Grit",
     line: "Train for the arena. Sled, row, run, repeat — until it's instinct.",
   },
   {
-    ghost: "04",
+    no: "04",
+    accent: "#3fe0a0",
+    img: "/images/104.webp",
     role: "Coaching · Recovery",
     name: "The Recovery Coach",
     spec: "Mobility · Ice · Longevity",
@@ -60,57 +42,59 @@ const COACHES = [
 
 export default function Coaches() {
   return (
-    <section className="coaches" id="training" data-coaches data-coach-vh="102" aria-label="Coaching">
+    <section className="coaches" id="training" data-coaches data-coach-vh="134" aria-label="Coaching">
       <div className="coaches__stage" data-coach-stage>
-        <div className="coaches__reel" data-coach-bg>
-          {SCENES.map((s, i) => (
-            <div
-              className="coach-scene"
-              data-coach={i}
-              key={i}
-              style={{ ["--accent"]: s.accent } as CSSProperties}
-            >
-              <span
-                className="coach-scene__img"
-                data-coach-img
-                style={{ backgroundImage: `url('${s.img}')` }}
-              />
-              <span className="coach-scene__grade" style={{ background: s.grade }} />
-            </div>
-          ))}
-        </div>
+        <div className="coaches__bg" data-coach-bg />
+        <div className="coaches__glow" data-coach-glow />
+        <div className="coaches__vign" />
         <div className="coaches__grain" />
-        <div className="coaches__bar coaches__bar--top" />
-        <div className="coaches__bar coaches__bar--bottom" />
-        <div className="coaches__cut" data-coach-cut />
 
-        <div className="coaches__content" data-coach-content>
+        <header className="coaches__head">
+          <span className="eyebrow eyebrow--gold">The Coaches</span>
+          <span className="coaches__counter">
+            <b data-coach-idx>01</b>
+            <i>/</i>
+            <span data-coach-tot>04</span>
+          </span>
+        </header>
+
+        <div className="coaches__space">
           {COACHES.map((c, i) => (
-            <article className="coach2" data-coach={i} key={i}>
-              <span className="coach2__ghost">{c.ghost}</span>
-              <div className="coach2__body">
-                <span className="coach2__role">
+            <article className="float" data-coach={i} key={i} style={{ ["--accent"]: c.accent } as CSSProperties}>
+              <span className="float__ghost" data-coach-ghost aria-hidden="true">
+                {c.no}
+              </span>
+
+              <div className="float__type" data-coach-type>
+                <span className="float__role">
                   <i />
                   {c.role}
                 </span>
-                <h3 className="coach2__name split" data-split="chars">
-                  {c.name}
-                </h3>
-                <p className="coach2__spec">{c.spec}</p>
-                <p className="coach2__line">{c.line}</p>
+                <h3 className="float__name">{c.name}</h3>
+                <p className="float__spec">{c.spec}</p>
+                <p className="float__line">{c.line}</p>
+              </div>
+
+              <div className="float__portrait" data-coach-portrait>
+                <div className="float__frame" data-coach-frame>
+                  <Image
+                    src={c.img}
+                    alt={c.name}
+                    fill
+                    sizes="(max-width: 1080px) 70vw, 34vw"
+                    style={{ objectFit: "cover" }}
+                  />
+                  <span className="float__grade" />
+                </div>
               </div>
             </article>
           ))}
         </div>
 
-        <nav className="coaches__nav" data-coach-nav aria-hidden="true" />
-
         <div className="coaches__foot">
-          <span className="coaches__reelno">
-            <b data-coach-idx>01</b>
-            <i>/</i>
-            <span data-coach-tot>04</span>
-          </span>
+          <div className="coaches__progress">
+            <i data-coach-bar />
+          </div>
           <a
             href="https://whgym.com/personal-training"
             className="btn btn--solid coaches__cta"

@@ -905,39 +905,38 @@ class StoryReel {
 }
 
 /* ============================================================
-   13c. COACHING — letterboxed portrait scenes, film-cut wipes
+   13c. COACHING — floating vertical scroll (objects through space)
+   Coaches drift up through the frame, each centred for a moment then
+   floating away. Portrait, typography and a ghost numeral each move on
+   their own plane; the backdrop drifts very slowly behind them.
    ============================================================ */
+function hexA(hex, a) {
+  hex = String(hex).trim().replace('#', '');
+  if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
+  const n = parseInt(hex, 16) || 0;
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+}
+
 class CoachScenes {
   constructor(section) {
     this.section = section;
     this.stage = section.querySelector('[data-coach-stage]');
-    this.layers = [...section.querySelectorAll('.coach-scene')];
-    this.imgs = this.layers.map((l) => l.querySelector('[data-coach-img]'));
-    this.contents = [...section.querySelectorAll('.coach2')];
-    this.splits = this.contents.map((c) => c.querySelector('.split'));
-    this.cut = section.querySelector('[data-coach-cut]');
+    this.bg = section.querySelector('[data-coach-bg]');
+    this.glow = section.querySelector('[data-coach-glow]');
+    this.coaches = [...section.querySelectorAll('.float')];
+    this.portraits = this.coaches.map((c) => c.querySelector('[data-coach-portrait]'));
+    this.frames = this.coaches.map((c) => c.querySelector('[data-coach-frame]'));
+    this.types = this.coaches.map((c) => c.querySelector('[data-coach-type]'));
+    this.ghosts = this.coaches.map((c) => c.querySelector('[data-coach-ghost]'));
+    this.accents = this.coaches.map((c) => (c.style.getPropertyValue('--accent') || '#fdd630').trim());
     this.idxEl = section.querySelector('[data-coach-idx]');
     this.totEl = section.querySelector('[data-coach-tot]');
-    this.n = this.layers.length;
-    this.vh = parseFloat(section.dataset.coachVh) || 100;
+    this.barEl = section.querySelector('[data-coach-bar]');
+    this.n = this.coaches.length;
+    this.vh = parseFloat(section.dataset.coachVh) || 118;
     this.active = -1;
-    this.k = 0; this.kb = 1.06; this.frac = 0;
     this.pointer = { x: 0, y: 0, cx: 0, cy: 0 };
-    this.focus = 0; this.focusTarget = 0;
-
     if (this.totEl) this.totEl.textContent = String(this.n).padStart(2, '0');
-
-    // build side nav from coach names
-    const nav = section.querySelector('[data-coach-nav]');
-    this.navBtns = [];
-    if (nav) this.contents.forEach((c, i) => {
-      const name = c.querySelector('.coach2__name')?.textContent || `0${i + 1}`;
-      const b = document.createElement('button');
-      b.innerHTML = `<span>${String(i + 1).padStart(2, '0')}</span><i></i>`;
-      b.title = name;
-      nav.appendChild(b); this.navBtns.push(b);
-    });
-
     this.setHeight();
 
     if (!IS_TOUCH && !RM) {
@@ -946,73 +945,184 @@ class CoachScenes {
         this.pointer.x = (e.clientX - r.left) / r.width - 0.5;
         this.pointer.y = (e.clientY - r.top) / r.height - 0.5;
       }, { passive: true });
-      this.stage.addEventListener('pointerenter', () => { this.focusTarget = 1; });
-      this.stage.addEventListener('pointerleave', () => { this.focusTarget = 0; this.pointer.x = 0; this.pointer.y = 0; });
+      this.stage.addEventListener('pointerleave', () => { this.pointer.x = 0; this.pointer.y = 0; });
     }
   }
-  setHeight() { this.section.style.height = (this.n * this.vh) + 'vh'; }
+
+  setHeight() { this.section.style.height = RM ? '' : (this.n * this.vh) + 'vh'; }
 
   update() {
     const rect = this.section.getBoundingClientRect();
     const vh = window.innerHeight;
-    if (rect.bottom < 0 || rect.top > vh) return;
+    if (rect.bottom < -10 || rect.top > vh + 10) return;
+    const n = this.n;
+
+    if (RM) {
+      this.coaches.forEach((c, i) => { c.style.opacity = i === 0 ? '1' : '0'; c.style.visibility = i === 0 ? 'visible' : 'hidden'; });
+      return;
+    }
+
     const scrollable = this.section.offsetHeight - vh;
     const p = clamp((-rect.top) / scrollable);
-    const raw = clamp(p * this.n, 0, this.n - 0.0001);
-    const k = Math.floor(raw);
-    const frac = raw - k;
-    this.k = k; this.frac = frac;
+    // gentler vertical drift over a wider, more overlapping window → soft, weightless float
+    const travel = vh * 0.82;
+    const W = 1.62 / n;
+    let best = 0, bestD = 1e9;
 
-    // film-cut wipe cover: peaks at scene seams
-    let cover = 0, origin = 'right';
-    if (frac > 0.86) { cover = (frac - 0.86) / 0.14; origin = 'right'; }
-    else if (frac < 0.14) { cover = 1 - frac / 0.14; origin = 'left'; }
-    if (this.cut) { this.cut.style.transformOrigin = origin; this.cut.style.transform = `scaleX(${cover.toFixed(3)})`; }
+    for (let i = 0; i < n; i++) {
+      const center = (i + 0.5) / n;
+      const lt = (p - (center - W / 2)) / W;
+      const c = this.coaches[i];
+      if (lt <= -0.2 || lt >= 1.2) { c.style.opacity = '0'; c.style.visibility = 'hidden'; continue; }
+      c.style.visibility = 'visible';
+      const clt = clamp(lt);
+      const cd = Math.abs(0.5 - clt);
+      const fade = clamp(Math.min(clt, 1 - clt) / 0.28);
+      c.style.opacity = fade.toFixed(3);
+      c.style.zIndex = String(10 + Math.round((1 - cd) * 10));
 
-    // hard-switch bg (film cut) — active layer only
-    this.layers.forEach((l, i) => { l.style.opacity = i === k ? '1' : '0'; });
-    // ken-burns base scale for active
-    this.kb = 1.05 + frac * 0.08;
+      // portrait — the hero plane: full travel, barely-there scale breathing
+      const port = this.portraits[i];
+      if (port) {
+        const py = (0.5 - clt) * travel;
+        const s = 0.95 + Math.sin(clt * Math.PI) * 0.05;
+        port.style.transform = `translate3d(0, ${py.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+      }
+      // typography — near plane, drifts slowest so it lingers, calm to read
+      const type = this.types[i];
+      if (type) {
+        const ty = (0.5 - clt) * travel * 0.4;
+        type.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0)`;
+        type.style.opacity = clamp(Math.min(clt, 1 - clt) / 0.34).toFixed(3);
+      }
+      // ghost numeral — deep plane, drifts fastest for parallax depth, very faint
+      const gh = this.ghosts[i];
+      if (gh) {
+        const gy = (0.5 - clt) * travel * 1.5;
+        gh.style.transform = `translate(-50%, -50%) translate3d(0, ${gy.toFixed(1)}px, 0)`;
+        gh.style.opacity = (fade * 0.5).toFixed(3);
+      }
+      if (cd < bestD) { bestD = cd; best = i; }
+    }
 
-    // content: hide the outgoing under the wipe, show incoming
-    this.contents.forEach((c, i) => {
-      const on = i === k;
-      c.style.opacity = on ? (1 - cover * 0.9).toFixed(3) : '0';
-      c.style.transform = `translateY(${on ? (frac * -14).toFixed(1) : 0}px)`;
-      if (on && this.splits[i]) this.splits[i].classList.add('is-in');
-    });
-
-    if (this.idxEl) this.idxEl.textContent = String(k + 1).padStart(2, '0');
-    if (k !== this.active) {
-      this.active = k;
-      this.navBtns.forEach((b, i) => b.classList.toggle('is-on', i === k));
+    // very slow background drift + centred coach's accent glow
+    if (this.bg) this.bg.style.transform = `translate3d(0, ${(-p * vh * 0.06).toFixed(1)}px, 0)`;
+    if (this.barEl) this.barEl.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (best !== this.active) {
+      this.active = best;
+      if (this.idxEl) this.idxEl.textContent = String(best + 1).padStart(2, '0');
+      if (this.glow) this.glow.style.background = `radial-gradient(46% 46% at 50% 46%, ${hexA(this.accents[best], 0.18)}, transparent 70%)`;
     }
   }
 
   drift() {
-    if (RM || IS_TOUCH) return;
+    if (RM || IS_TOUCH || this.active < 0) return;
     const rect = this.section.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > window.innerHeight) return;
     this.pointer.cx = lerp(this.pointer.cx, this.pointer.x, 0.06);
     this.pointer.cy = lerp(this.pointer.cy, this.pointer.y, 0.06);
-    this.focus = lerp(this.focus, this.focusTarget, 0.06);
-    const img = this.imgs[this.k];
-    if (img) {
-      const s = this.kb + this.focus * 0.05;
-      const tx = -this.pointer.cx * 30;
-      const ty = -this.pointer.cy * 22;
-      img.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)})`;
+    const f = this.frames[this.active];
+    if (f) f.style.transform = `translate3d(${(-this.pointer.cx * 22).toFixed(1)}px, ${(-this.pointer.cy * 16).toFixed(1)}px, 0)`;
+  }
+}
+
+/* ============================================================
+   13d. SHOP — The Floor Collection: a scroll-driven print gallery.
+   One object at a time: the current piece exits upward as the next
+   rises from below, rotating slightly with a sweeping light.
+   ============================================================ */
+class Gallery {
+  constructor(section) {
+    this.section = section;
+    this.stage = section.querySelector('.gallery__stage');
+    this.items = [...section.querySelectorAll('[data-item]')];
+    this.objects = this.items.map((it) => it.querySelector('[data-object]'));
+    this.metas = this.items.map((it) => it.querySelector('[data-meta]'));
+    this.sheens = this.items.map((it) => it.querySelector('[data-sheen]'));
+    this.idxEl = section.querySelector('[data-gallery-idx]');
+    this.totEl = section.querySelector('[data-gallery-tot]');
+    this.barEl = section.querySelector('[data-gallery-bar]');
+    this.ghostEl = section.querySelector('[data-gallery-ghost]');
+    this.n = this.items.length;
+    this.vh = parseFloat(section.dataset.galleryVh) || 112;
+    this.active = -1;
+    if (this.totEl) this.totEl.textContent = String(this.n).padStart(2, '0');
+    this.setHeight();
+  }
+
+  setHeight() { this.section.style.height = RM ? '' : (this.n * this.vh) + 'vh'; }
+
+  update() {
+    const rect = this.section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (rect.bottom < -10 || rect.top > vh + 10) return;
+    const n = this.n;
+
+    if (RM) {
+      this.items.forEach((it, i) => { it.style.opacity = i === 0 ? '1' : '0'; it.style.visibility = i === 0 ? 'visible' : 'hidden'; });
+      return;
+    }
+
+    const scrollable = this.section.offsetHeight - vh;
+    const p = clamp((-rect.top) / scrollable);
+    // slow, suspended drift; wide overlap so one hero dissolves softly into the next
+    const travel = vh * 0.82;
+    const W = 1.55 / n;
+    let best = 0, bestD = 1e9;
+
+    for (let i = 0; i < n; i++) {
+      const center = (i + 0.5) / n;
+      const lt = (p - (center - W / 2)) / W;
+      const it = this.items[i];
+      if (lt <= -0.22 || lt >= 1.22) { it.style.opacity = '0'; it.style.visibility = 'hidden'; continue; }
+      it.style.visibility = 'visible';
+      const clt = clamp(lt);
+      const cd = Math.abs(0.5 - clt);
+      it.style.opacity = clamp(Math.min(clt, 1 - clt) / 0.26).toFixed(3);
+      it.style.zIndex = String(10 + Math.round((1 - cd) * 10));
+
+      // the print — suspended in space: full travel, subtle scale + a hint of rotation
+      const ob = this.objects[i];
+      if (ob) {
+        const oy = (0.5 - clt) * travel;
+        const s = 0.9 + Math.sin(clt * Math.PI) * 0.12;
+        const rotY = (clt - 0.5) * 9;
+        const rotX = (0.5 - Math.sin(clt * Math.PI)) * 3.5;
+        ob.style.transform = `translate3d(0, ${oy.toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+      }
+      // a slow sweep of cinematic light across the surface
+      const sh = this.sheens[i];
+      if (sh) sh.style.transform = `translateX(${((clt - 0.5) * 220).toFixed(1)}%)`;
+
+      // typography — near plane, drifts slowest so it settles beside the object
+      const mt = this.metas[i];
+      if (mt) {
+        const my = (0.5 - clt) * travel * 0.4;
+        mt.style.transform = `translate3d(0, ${my.toFixed(1)}px, 0)`;
+        mt.style.opacity = clamp(Math.min(clt, 1 - clt) / 0.34).toFixed(3);
+      }
+      if (cd < bestD) { bestD = cd; best = i; }
+    }
+
+    if (this.barEl) this.barEl.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (best !== this.active) {
+      this.active = best;
+      const label = String(best + 1).padStart(2, '0');
+      if (this.idxEl) this.idxEl.textContent = label;
+      if (this.ghostEl) this.ghostEl.textContent = label;
     }
   }
 }
 
 let storyReels = [];
 let coachScenes = [];
+let galleries = [];
 function initStory() { storyReels = [...document.querySelectorAll('[data-reel]')].map((s) => new StoryReel(s)); }
 function initCoaches() { coachScenes = [...document.querySelectorAll('[data-coaches]')].map((s) => new CoachScenes(s)); }
-function updateStoryCoaches() { for (const s of storyReels) s.update(); for (const c of coachScenes) c.update(); }
+function initGallery() { galleries = [...document.querySelectorAll('[data-gallery]')].map((s) => new Gallery(s)); }
+function updateStoryCoaches() { for (const s of storyReels) s.update(); for (const c of coachScenes) c.update(); for (const g of galleries) g.update(); }
 function updateCoachDrift() { for (const c of coachScenes) c.drift(); }
-function resizeStoryCoaches() { for (const s of storyReels) s.setHeight(); for (const c of coachScenes) c.setHeight(); }
+function resizeStoryCoaches() { for (const s of storyReels) s.setHeight(); for (const c of coachScenes) c.setHeight(); for (const g of galleries) g.setHeight(); }
 
 /* ============================================================
    13d. GIFT VOUCHER — 3D tilt card + denomination selector
@@ -1075,6 +1185,7 @@ function startExperience() {
   initCine();
   initStory();
   initCoaches();
+  initGallery();
   initVoucher();
   initLocations();
   initMagnetic();
