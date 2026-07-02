@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-page-id="8" class="sr" style="--vh: 9.93px; --primary-color: #000000;">
+
+<body class="standard about-wh-gym" data-aos-easing="ease" data-aos-duration="800" data-aos-delay="0" style="height: 100%;" id="botinitialised">
+    <!-- Google Tag Manager (noscript) -->
+
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="messages_and_errors_container">
+        <div class="site_errors"></div>
+        <div class="site_messages"></div>
+    </div>
+    <div class="modal_overlay js-modal-overlay"></div>
+    <main id="page_main" style="padding-top: 0px;">
+        <div class="content_sections">
+            <section class="full_width_image narrow no_overlay normal normal_background normal_title normal_title_accent normal_text focus_center shape_yes" data-id="91">
+                <div class="full_width_image-shape"></div>
+                <div class="full_width_image_container">
+                    <div class="full_width_image" style="background-image:url();">
+                        <video autoplay="" muted="" playsinline="" loop="" poster="https://whgym.com/about-wh-gym">
+                            <source src="https://whgym.com/assets/videos/1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+                <div class="container fixed">
+                    <div class="full_width_image_content_container">
+                        <div class="full_width_image_content">
+                            <div class="full_width_image_intro aos-init aos-animate" data-aos="fade-up">
+                                <img class="full_width_image_logo" src="https://whgym.com/about-wh-gym" alt="">
+                                <h1 class="full_width_image_heading">About WH Gym</h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="full_width_image_button_container">
+                        <a href="https://whgym.com/about-wh-gym#" class="full_width_image_button js-full-width-image-button">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="bi bi-chevron-down" viewBox="0 0 16 16">
+                                <path fill="#fff" fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <section class="text lessNarrow centre_titles normal_background normal_title normal_title_accent normal_text" data-id="92">
+                <div class="container fixed">
+                    <div class="text_content_container">
+                        <div class="text_content aos-init aos-animate" data-aos="fade-up">
+                            <h2 class="text_heading">The Warehouse Gym Story</h2>
+                            <div class="text_body">
+                                <p><em><br></em></p>
+                                <p><em>Our first location opened in one of Dubai's industrial areas. A converted warehouse that bore its name based on its identity and history became quickly recognised for its street art, design, music, lights, and freedom of exercise.</em></p>
+                                <p><em><br></em></p>
+                                <p><em></em><em>Born from a vision to create an experience where like-minded individuals of all fitness levels and backgrounds come together. We don't believe in one way of training; we believe that with diversity comes strength and true fitness.</em></p>
+                                <p><em><br></em></p>
+                                <p><em>Our facilities accommodate everything from strength to functional, cardio to conditioning, and everything in between. From the general fitness to the athlete, the powerlifter to the weightlifter, from CrossFit to Hyrox, we believe in it all.&nbsp;</em></p>
+                                <p><em><br></em></p>
+                                <p><em>What truly sets us apart is our community of passionate people who believe exercise is an essential part of life. We foster a supportive and motivational atmosphere where individuals can come together, celebrate achievements, and inspire one another. </em></p>
+                                <p><em><br></em></p>
+                                <p><em>At The Warehouse Gym, passion is at the heart of everything we do</em><em>.</em></p>
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="footer_banners" data-nosnippet="">
+    </div>
+    <div class="modals">
+        <div class="modals_container">
+
+        </div>
+    </div>
+    <div id="mobile_detector"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div id="keepmebot" max-height="92vh" width="100%" style="visibility: hidden;">
+        <div id="keepme" allow="geolocation; microphone" title="keepmebot" role="dialog" aria-label="Chat assistant" src="https://agentbot.keepme.ai/?visitorId=ODdiNGJhY2EtZjQ4ZC00MTcxLWJlNzYtNWM1ZDM2MDQ4N2JlXzE3ODI4ODkxNDg5Mjc=&amp;baseURL=https://whgym.com&amp;hostname=whgym.com&amp;details=%7B%22success%22%3Atrue%2C%22header_Logo%22%3A%22https%3A%2F%2Fkeepme-agent-uploads.s3.eu-west-2.amazonaws.com%2Fmedia%2FBOT_PROFILE%2F1747282145260-undefined%3FX-Amz-Algorithm%3DAWS4-HMAC-SHA256%26X-Amz-Content-Sha256%3DUNSIGNED-PAYLOAD%26X-Amz-Credential%3DAKIA3CENFWGSZQEBQGZR%252F20260701%252Feu-west-2%252Fs3%252Faws4_request%26X-Amz-Date%3D20260701T065910Z%26X-Amz-Expires%3D86400%26X-Amz-Signature%3D0182ee394441bcbbc9f6f67cdc126dbc2e55f7a5a0f27cf9ff780b1abddcb037%26X-Amz-SignedHeaders%3Dhost%26x-amz-checksum-mode%3DENABLED%26x-id%3DGetObject%22%2C%22header_Name%22%3A%22Warehouse%20Gym%22%2C%22bot_Logo%22%3A%22https%3A%2F%2Fkeepme-agent-uploads.s3.eu-west-2.amazonaws.com%2Fmedia%2FBOT_PROFILE%2F1747282145191-undefined%3FX-Amz-Algorithm%3DAWS4-HMAC-SHA256%26X-Amz-Content-Sha256%3DUNSIGNED-PAYLOAD%26X-Amz-Credential%3DAKIA3CENFWGSZQEBQGZR%252F20260701%252Feu-west-2%252Fs3%252Faws4_request%26X-Amz-Date%3D20260701T065910Z%26X-Amz-Expires%3D86400%26X-Amz-Signature%3D04d3afe6d1d2becaaa8a1921d0370165f0b336c87c10a62f62dbb94df9cd1907%26X-Amz-SignedHeaders%3Dhost%26x-amz-checksum-mode%3DENABLED%26x-id%3DGetObject%22%2C%22Welcome_Message%22%3A%22%3Cp%3E%3Cstrong%3EWelcome%20to%20Warehouse%20Gym%E2%80%94I%E2%80%99m%20Sara%20(AI).%3C%2Fstrong%3E%3Cbr%3E%26nbsp%3B%3C%2Fp%3E%3Cp%3ELooking%20for%20classes%2C%20membership%20options%2C%20our%20locations%2C%20maybe%20a%20free%20trial%3F%26nbsp%3B%3Cbr%3E%3Cbr%3EWhatever%20it%20is%2C%20I%E2%80%99ve%20got%20you.%3C%2Fp%3E%3Cp%3ELet%E2%80%99s%20get%20started.%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Try%20us%20today%20for%20Free%5C%22%2C%20payload%3A%5C%22Book%20me%20a%20free%20pass%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Join%20now%5C%22%2C%20payload%3A%5C%22%2Fjoin_now%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Our%20Locations%5C%22%2C%20payload%3A%5C%22%2Four_locations%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Membership%20Plans%5C%22%2C%20payload%3A%5C%22%2Fmembership_plans%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%22%2C%22gdpr%22%3Anull%2C%22country%22%3A%22%22%2C%22primaryColor%22%3A%22%23000000%22%2C%22secondaryColor%22%3A%22%23dbbe24%22%2C%22org_id%22%3A%2268248694facd0894ee30517b%22%2C%22branch_id%22%3Anull%2C%22region_id%22%3A%226824870dfacd0894ee3051a3%22%2C%22branchName%22%3Anull%2C%22gdprReplace%22%3Anull%2C%22consent_title%22%3Anull%2C%22consent_confirmation%22%3Anull%2C%22consentLists%22%3Anull%2C%22generalExclaimer%22%3Anull%2C%22dropdownRender%22%3Afalse%2C%22dropdownTitle%22%3Anull%7D" data-original-tag="iframe">
+
+
+            <title>Chat</title>
+
+            <!-- for multiple file selection -->
+
+            <link rel="stylesheet" href="https://agentbot.keepme.ai/assets/bootstrap.min.css">
+            <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css">
+            <link rel="stylesheet" href="https://agentbot.keepme.ai/stylesheets/style.css">
+            <link rel="stylesheet" href="https://agentbot.keepme.ai/stylesheets/responsive.css">
+            <link rel="stylesheet" href="https://agentbot.keepme.ai/stylesheets/animation.css">
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Didact+Gothic">
+            <!-- fontAwesome cdn -->
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+            <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+            <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+
+
+
+            <!-- <script src="/socket.io/socket.io.js"></script> -->
+            <div id="outer-wrapper">
+                <div id="frame">
+                    <!-- loadingicon when not rendering -->
+                    <div class="InsideMessageLoading" style="position: absolute; top: 50%; z-index: 1000; left: 0; right: 0; text-align: center">
+                        <p>Please Wait ...</p>
+                        <img src="https://agentbot.keepme.ai/images/embed/loading.gif" alt="Loading..." width="60" height="60">
+                    </div>
+
+                    <div class="content">
+                        <div class="contact-profile" id="contact-profile-module">
+                            <img alt="" class="botBannerCompanyLogo" src="https://agentbot.keepme.ai/?visitorId=ODdiNGJhY2EtZjQ4ZC00MTcxLWJlNzYtNWM1ZDM2MDQ4N2JlXzE3ODI4ODkxNDg5Mjc=&amp;baseURL=https://whgym.com&amp;hostname=whgym.com&amp;details=%7B%22success%22%3Atrue%2C%22header_Logo%22%3A%22https%3A%2F%2Fkeepme-agent-uploads.s3.eu-west-2.amazonaws.com%2Fmedia%2FBOT_PROFILE%2F1747282145260-undefined%3FX-Amz-Algorithm%3DAWS4-HMAC-SHA256%26X-Amz-Content-Sha256%3DUNSIGNED-PAYLOAD%26X-Amz-Credential%3DAKIA3CENFWGSZQEBQGZR%252F20260701%252Feu-west-2%252Fs3%252Faws4_request%26X-Amz-Date%3D20260701T065910Z%26X-Amz-Expires%3D86400%26X-Amz-Signature%3D0182ee394441bcbbc9f6f67cdc126dbc2e55f7a5a0f27cf9ff780b1abddcb037%26X-Amz-SignedHeaders%3Dhost%26x-amz-checksum-mode%3DENABLED%26x-id%3DGetObject%22%2C%22header_Name%22%3A%22Warehouse%20Gym%22%2C%22bot_Logo%22%3A%22https%3A%2F%2Fkeepme-agent-uploads.s3.eu-west-2.amazonaws.com%2Fmedia%2FBOT_PROFILE%2F1747282145191-undefined%3FX-Amz-Algorithm%3DAWS4-HMAC-SHA256%26X-Amz-Content-Sha256%3DUNSIGNED-PAYLOAD%26X-Amz-Credential%3DAKIA3CENFWGSZQEBQGZR%252F20260701%252Feu-west-2%252Fs3%252Faws4_request%26X-Amz-Date%3D20260701T065910Z%26X-Amz-Expires%3D86400%26X-Amz-Signature%3D04d3afe6d1d2becaaa8a1921d0370165f0b336c87c10a62f62dbb94df9cd1907%26X-Amz-SignedHeaders%3Dhost%26x-amz-checksum-mode%3DENABLED%26x-id%3DGetObject%22%2C%22Welcome_Message%22%3A%22%3Cp%3E%3Cstrong%3EWelcome%20to%20Warehouse%20Gym%E2%80%94I%E2%80%99m%20Sara%20(AI).%3C%2Fstrong%3E%3Cbr%3E%26nbsp%3B%3C%2Fp%3E%3Cp%3ELooking%20for%20classes%2C%20membership%20options%2C%20our%20locations%2C%20maybe%20a%20free%20trial%3F%26nbsp%3B%3Cbr%3E%3Cbr%3EWhatever%20it%20is%2C%20I%E2%80%99ve%20got%20you.%3C%2Fp%3E%3Cp%3ELet%E2%80%99s%20get%20started.%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Try%20us%20today%20for%20Free%5C%22%2C%20payload%3A%5C%22Book%20me%20a%20free%20pass%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Join%20now%5C%22%2C%20payload%3A%5C%22%2Fjoin_now%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Our%20Locations%5C%22%2C%20payload%3A%5C%22%2Four_locations%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%3Cp%3E%26lt%3Bbutton%26gt%3Btitle%3A%20%5C%22Membership%20Plans%5C%22%2C%20payload%3A%5C%22%2Fmembership_plans%5C%22%26lt%3B%2Fbutton%26gt%3B%3C%2Fp%3E%22%2C%22gdpr%22%3Anull%2C%22country%22%3A%22%22%2C%22primaryColor%22%3A%22%23000000%22%2C%22secondaryColor%22%3A%22%23dbbe24%22%2C%22org_id%22%3A%2268248694facd0894ee30517b%22%2C%22branch_id%22%3Anull%2C%22region_id%22%3A%226824870dfacd0894ee3051a3%22%2C%22branchName%22%3Anull%2C%22gdprReplace%22%3Anull%2C%22consent_title%22%3Anull%2C%22consent_confirmation%22%3Anull%2C%22consentLists%22%3Anull%2C%22generalExclaimer%22%3Anull%2C%22dropdownRender%22%3Afalse%2C%22dropdownTitle%22%3Anull%7D">
+                            <p></p>
+                        </div>
+                        <!-- <span id="palm">
+          <a href="#" id="palmmind_web">Developed by palmmind </a>
+        </span> -->
+                        <div class="messages" id="message-module" role="log" aria-live="polite" aria-relevant="additions" tabindex="0">
+                            <div class="message-section">
+                                <ul style="list-style: none">
+                                    <li class="replies"></li>
+                                    <li class="sent"></li>
+                                </ul>
+                            </div>
+                            <ul class="list-group" id="autosuggest"></ul>
+                        </div>
+                        <div class="message-input" id="message-input-module">
+                            <div class="wrap">
+                                <!-- <button id="context" title="Menu" data-toggle="tooltip">
+              <img id="click" src="images/embed/home.png" alt="Menu">
+              <p id="newChatHover">New chat</p>
+            </button> -->
+                                <span id="errorinputtext">* Special Characters not allowed.</span>
+
+                                <!-- input field for nepali and english field -->
+                                <div style="display: flex; align-items: center; flex: 1 1 auto; min-width: 0; background: #fff">
+                                    <textarea type="text" id="search1" placeholder="Write your message here..." autocomplete="off"></textarea>
+                                </div>
+                                <button class="submit" aria-label="Send message">
+                                    <img alt="" src="https://agentbot.keepme.ai/images/menu/paper-plane.png" style="width: 18px; height: 17px; padding-right: 4px !important">
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><button class="zoom-close-btn" aria-label="Open Chatbot"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+            </svg></button>
+    </div>
+    <div id="round-btn"><button style="display: flex;" id="d1box" aria-label="Open Chatbot" class="round-btn-div">
+            <div class="roud-btn-img-div"><img class="round-btn-img" alt="" src="https://agentbot.keepme.ai/images/menu/mascot.gif"></div>
+        </button></div>
+</body>
+
+</html>
