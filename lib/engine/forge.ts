@@ -1,3 +1,8 @@
+// @ts-nocheck
+/* Ported verbatim from the original vanilla build; three.js is
+   dynamically imported so it code-splits into its own chunk. */
+export {}; // mark as an ES module (self-initialises via init() below)
+
 /* =========================================================
    THE FORGE — scroll-driven 3D kettlebell interlude
    Cast-iron bell + gold handle, centred while the section pins.

@@ -1,3 +1,12 @@
+// @ts-nocheck
+/* =========================================================
+   WAREHOUSE GYM — cinematic experience engine
+   Ported verbatim from the original vanilla build. Self-initialises
+   on import and is loaded client-side only (see CinematicEngine.tsx),
+   so all window/document access runs after the DOM is mounted.
+   ========================================================= */
+import Lenis from 'lenis';
+
 /* =========================================================
    WAREHOUSE GYM — cinematic experience engine
    - 480-frame scroll-scrubbed canvas sequence (no frame skipping)
@@ -18,7 +27,7 @@ const range = (v, inA, inB, outA = 0, outB = 1) => clamp((v - inA) / (inB - inA)
    ============================================================ */
 const SEQ = {
   total: 480,
-  path: (i) => encodeURI(`public/frame/frame (${i}).webp`),
+  path: (i) => encodeURI(`/frame/frame (${i}).webp`),
   images: [],
   loaded: [],
   loadedCount: 0,
@@ -519,22 +528,22 @@ function initMagnetic() {
    12. LOCATIONS — immersive explorer (with abstract UAE map)
    ============================================================ */
 const LOCATIONS = [
-  { name: 'Al Quoz', code: 'ALQ', region: 'Dubai', email: 'alquoz@whgym.com', tel: '+97142095338', phone: '04 209 5338', img: 'public/images/73.webp', lat: 25.130, lng: 55.230, blurb: 'The unrivalled OG of fitness where our legacy began — the largest CrossFit community, iconic graffiti and a dynamic co-working space.' },
-  { name: 'Al Quoz Ladies', code: 'ALQ-L', region: 'Dubai', email: 'alquoz@whgym.com', tel: '+97142095338', phone: '04 209 5338', img: 'public/images/94.webp', lat: 25.127, lng: 55.235, blurb: 'The ultimate women’s sanctuary — top-tier machinery and an extensive lifting rig, wrapped in the iconic Warehouse music and graffiti.' },
-  { name: 'DIFC', code: 'DIFC', region: 'Dubai', email: 'difc@whgym.com', tel: '+97142095335', phone: '04 209 5335', img: 'public/images/112.webp', lat: 25.214, lng: 55.281, blurb: 'A visual masterpiece in the financial district. CrossFit affiliated, home to our exclusive 40Hard class and ice baths.' },
-  { name: 'Jumeirah Park', code: 'JP', region: 'Dubai', email: 'jpark@whgym.com', tel: '+97142095340', phone: '04 209 5340', img: 'public/images/104.webp', lat: 25.048, lng: 55.192, blurb: 'The epitome of wellness — an Olympic-sized pool, top-tier recovery, diverse studios and a café built for coworking.' },
-  { name: 'Yas Bay', code: 'YAS', region: 'Abu Dhabi', email: 'yasbay@whgym.com', tel: '+97142095342', phone: '04 209 5342', img: 'public/images/106.webp', lat: 24.465, lng: 54.604, blurb: 'Our first Abu Dhabi home, overlooking the stunning Yas Bay marina with unforgettable design and world-class equipment.' },
-  { name: 'Yas Bay Ladies', code: 'YAS-L', region: 'Abu Dhabi', email: 'yasladies@whgym.com', tel: '+97142095344', phone: '04 209 5344', img: 'public/images/97.webp', lat: 24.468, lng: 54.608, blurb: 'A ladies-only space for privacy, vitality and progress — private recovery suites, IR saunas and ice baths.' },
-  { name: 'Springs Souk', code: 'SPG', region: 'Dubai', email: 'springs@whgym.com', tel: '+97142095339', phone: '04 209 5339', img: 'public/images/89.webp', lat: 25.070, lng: 55.190, blurb: 'A boutique gym with minimalist design, low lighting and iconic graffiti — yoga, pilates, a Blackbox studio and kids classes.' },
-  { name: 'Al Khawaneej', code: 'KHJ', region: 'Dubai', email: 'khj@whgym.com', tel: '+97142095334', phone: '04 209 5334', img: 'public/images/75.webp', lat: 25.203, lng: 55.451, blurb: 'Community-first training in the heart of Al Khawaneej.' },
-  { name: 'Al Khawaneej Ladies', code: 'KHJ-L', region: 'Dubai', email: 'khj@whgym.com', tel: '+97142095343', phone: '04 209 5343', img: 'public/images/54.webp', lat: 25.206, lng: 55.455, blurb: 'A dedicated ladies space carrying the full Warehouse energy.' },
-  { name: 'IBN Battuta Mall', code: 'IBN', region: 'Dubai', email: 'ibn@whgym.com', tel: '+97142095341', phone: '04 209 5341', img: 'public/images/52.webp', lat: 25.045, lng: 55.118, blurb: 'Big-box training inside one of Dubai’s most iconic malls.' },
-  { name: 'Business Bay', code: 'O14', region: 'Dubai', email: 'o14@whgym.com', tel: '+97142095337', phone: '04 209 5337', img: 'public/images/31.webp', lat: 25.186, lng: 55.263, blurb: 'Set along the canal inside the iconic Cheddar Cheese tower — Burj Khalifa views, a boxing room and a CrossFit box.' },
-  { name: 'Dubai Science Park', code: 'DSP', region: 'Dubai', email: 'dsp@whgym.com', tel: '+97142095345', phone: '04 209 5345', img: 'public/images/42.webp', lat: 25.100, lng: 55.243, blurb: 'Our largest gym — 50,000 sq ft blending training with a revolutionary co-working space, creative suites and a podcast room.' },
-  { name: 'Al Barsha Ladies', code: 'ABL', region: 'Dubai', email: 'abl@whgym.com', tel: '+97142095346', phone: '04 209 5346', img: 'public/images/29.webp', lat: 25.112, lng: 55.201, blurb: 'A premium ladies-only destination in Al Barsha.' },
-  { name: 'Emirates Towers', code: 'ET', region: 'Dubai', email: 'emt@whgym.com', tel: '+97142095347', phone: '04 209 5347', img: 'public/images/143.webp', lat: 25.217, lng: 55.283, blurb: 'Now open in the heart of Dubai’s landmark towers.', tag: 'New' },
-  { name: 'Sheikha Fatima Park', code: 'SFP', region: 'Abu Dhabi', email: 'sfp@whgym.com', tel: '+97142095348', phone: '04 209 5348', img: 'public/images/123.webp', lat: 24.470, lng: 54.611, blurb: 'The full Warehouse experience in the heart of the capital, inside one of Abu Dhabi’s most vibrant parks.' },
-  { name: 'First Avenue Mall', code: 'FAM', region: 'Dubai', email: 'info@whgym.com', tel: '+97143232323', phone: '04 323 2323', img: 'public/images/131.webp', lat: 25.030, lng: 55.100, blurb: 'The next chapter — coming soon.', tag: 'Soon' },
+  { name: 'Al Quoz', code: 'ALQ', region: 'Dubai', email: 'alquoz@whgym.com', tel: '+97142095338', phone: '04 209 5338', img: '/images/73.webp', lat: 25.130, lng: 55.230, blurb: 'The unrivalled OG of fitness where our legacy began — the largest CrossFit community, iconic graffiti and a dynamic co-working space.' },
+  { name: 'Al Quoz Ladies', code: 'ALQ-L', region: 'Dubai', email: 'alquoz@whgym.com', tel: '+97142095338', phone: '04 209 5338', img: '/images/94.webp', lat: 25.127, lng: 55.235, blurb: 'The ultimate women’s sanctuary — top-tier machinery and an extensive lifting rig, wrapped in the iconic Warehouse music and graffiti.' },
+  { name: 'DIFC', code: 'DIFC', region: 'Dubai', email: 'difc@whgym.com', tel: '+97142095335', phone: '04 209 5335', img: '/images/112.webp', lat: 25.214, lng: 55.281, blurb: 'A visual masterpiece in the financial district. CrossFit affiliated, home to our exclusive 40Hard class and ice baths.' },
+  { name: 'Jumeirah Park', code: 'JP', region: 'Dubai', email: 'jpark@whgym.com', tel: '+97142095340', phone: '04 209 5340', img: '/images/104.webp', lat: 25.048, lng: 55.192, blurb: 'The epitome of wellness — an Olympic-sized pool, top-tier recovery, diverse studios and a café built for coworking.' },
+  { name: 'Yas Bay', code: 'YAS', region: 'Abu Dhabi', email: 'yasbay@whgym.com', tel: '+97142095342', phone: '04 209 5342', img: '/images/106.webp', lat: 24.465, lng: 54.604, blurb: 'Our first Abu Dhabi home, overlooking the stunning Yas Bay marina with unforgettable design and world-class equipment.' },
+  { name: 'Yas Bay Ladies', code: 'YAS-L', region: 'Abu Dhabi', email: 'yasladies@whgym.com', tel: '+97142095344', phone: '04 209 5344', img: '/images/97.webp', lat: 24.468, lng: 54.608, blurb: 'A ladies-only space for privacy, vitality and progress — private recovery suites, IR saunas and ice baths.' },
+  { name: 'Springs Souk', code: 'SPG', region: 'Dubai', email: 'springs@whgym.com', tel: '+97142095339', phone: '04 209 5339', img: '/images/89.webp', lat: 25.070, lng: 55.190, blurb: 'A boutique gym with minimalist design, low lighting and iconic graffiti — yoga, pilates, a Blackbox studio and kids classes.' },
+  { name: 'Al Khawaneej', code: 'KHJ', region: 'Dubai', email: 'khj@whgym.com', tel: '+97142095334', phone: '04 209 5334', img: '/images/75.webp', lat: 25.203, lng: 55.451, blurb: 'Community-first training in the heart of Al Khawaneej.' },
+  { name: 'Al Khawaneej Ladies', code: 'KHJ-L', region: 'Dubai', email: 'khj@whgym.com', tel: '+97142095343', phone: '04 209 5343', img: '/images/54.webp', lat: 25.206, lng: 55.455, blurb: 'A dedicated ladies space carrying the full Warehouse energy.' },
+  { name: 'IBN Battuta Mall', code: 'IBN', region: 'Dubai', email: 'ibn@whgym.com', tel: '+97142095341', phone: '04 209 5341', img: '/images/52.webp', lat: 25.045, lng: 55.118, blurb: 'Big-box training inside one of Dubai’s most iconic malls.' },
+  { name: 'Business Bay', code: 'O14', region: 'Dubai', email: 'o14@whgym.com', tel: '+97142095337', phone: '04 209 5337', img: '/images/31.webp', lat: 25.186, lng: 55.263, blurb: 'Set along the canal inside the iconic Cheddar Cheese tower — Burj Khalifa views, a boxing room and a CrossFit box.' },
+  { name: 'Dubai Science Park', code: 'DSP', region: 'Dubai', email: 'dsp@whgym.com', tel: '+97142095345', phone: '04 209 5345', img: '/images/42.webp', lat: 25.100, lng: 55.243, blurb: 'Our largest gym — 50,000 sq ft blending training with a revolutionary co-working space, creative suites and a podcast room.' },
+  { name: 'Al Barsha Ladies', code: 'ABL', region: 'Dubai', email: 'abl@whgym.com', tel: '+97142095346', phone: '04 209 5346', img: '/images/29.webp', lat: 25.112, lng: 55.201, blurb: 'A premium ladies-only destination in Al Barsha.' },
+  { name: 'Emirates Towers', code: 'ET', region: 'Dubai', email: 'emt@whgym.com', tel: '+97142095347', phone: '04 209 5347', img: '/images/143.webp', lat: 25.217, lng: 55.283, blurb: 'Now open in the heart of Dubai’s landmark towers.', tag: 'New' },
+  { name: 'Sheikha Fatima Park', code: 'SFP', region: 'Abu Dhabi', email: 'sfp@whgym.com', tel: '+97142095348', phone: '04 209 5348', img: '/images/123.webp', lat: 24.470, lng: 54.611, blurb: 'The full Warehouse experience in the heart of the capital, inside one of Abu Dhabi’s most vibrant parks.' },
+  { name: 'First Avenue Mall', code: 'FAM', region: 'Dubai', email: 'info@whgym.com', tel: '+97143232323', phone: '04 323 2323', img: '/images/131.webp', lat: 25.030, lng: 55.100, blurb: 'The next chapter — coming soon.', tag: 'Soon' },
 ];
 
 function initLocations() {

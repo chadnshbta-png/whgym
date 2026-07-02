@@ -1,77 +1,77 @@
 # Warehouse Gym — Cinematic Scroll Experience
 
-A high-end, scroll-driven cinematic web experience for Warehouse Gym (Dubai · Abu Dhabi).
-The entire site behaves like one continuous camera movement — a 480-frame image sequence
-is scrubbed by scroll, then flows seamlessly into layered, parallax storytelling sections.
+A high-end, scroll-driven cinematic web experience for Warehouse Gym (Dubai · Abu Dhabi),
+built on **Next.js (App Router) + TypeScript**. The entire site behaves like one continuous
+camera movement — a 480-frame image sequence is scrubbed by scroll, then flows seamlessly
+into layered, parallax storytelling sections and a scroll-driven Three.js interlude.
 
 ## Run it
 
-It must be served over HTTP (ES modules + the frame sequence won't load from `file://`).
-
 ```bash
-npm start          # → http://localhost:4173
-# or choose a port:
-node serve.mjs 8080
+npm install
+npm run dev      # development  → http://localhost:3000
+npm run build    # production build
+npm run start    # serve the production build
 ```
 
-`serve.mjs` is a tiny zero-dependency static server (with video range-request support and
-long-cache headers for the frame sequence).
+Deploys to **Vercel with zero configuration** — it's a standard Next.js app.
 
-## How it works
+## Architecture
 
-| Piece | File |
-|------|------|
-| Markup / sections | `index.html` |
-| Design system + all section styling | `assets/css/style.css` |
-| Experience engine | `assets/js/app.js` |
-| Smooth scroll + micro-motion libs (self-contained UMD) | `assets/vendor/lenis.min.js`, `assets/vendor/motion.js` |
-| 480-frame cinematic sequence | `public/frame/frame (1..480).webp` |
+```
+app/
+  layout.tsx        Root layout — SEO metadata, next/font (Montserrat), globals.css
+  page.tsx          Composes every section
+  globals.css       Design system + all section styling
+components/
+  Preloader, Hud, Menu, Footer, BackToTop
+  CinematicEngine   'use client' — boots the engine via dynamic import (client-only)
+  sections/         Hero · Story · Coaches · Classes · Forge · Locations · Shop · Voucher · Join
+lib/engine/
+  experience.ts     The scroll-linked experience engine (Lenis, hero sequence, sections…)
+  forge.ts          The Three.js "forge" interlude (three.js is dynamically imported)
+public/
+  frame/            480-frame cinematic sequence  (frame (1..480).webp)
+  images/  videos/  logo/
+```
+
+**Sections are presentational** server components that render the markup; the vanilla engine
+in `lib/engine` attaches to it after mount by DOM id/class/`data-*` hooks — exactly as the
+original build did, so all animation, scroll and the frame-sequence hero are preserved 1:1.
+
+### Optimised, code-split loading
+- `CinematicEngine` **dynamically imports** the engine inside a client effect, so it (and the
+  heavy **three.js** chunk) stay out of the initial/server bundle and load only in the browser
+  after the DOM is mounted. Initial First-Load JS stays small (~108 kB); three.js arrives in a
+  separate lazy chunk when the forge nears the viewport.
+- `next/font/google` loads Montserrat (self-hosted, no render-blocking `<link>`), exposed as the
+  `--font-mont` CSS variable consumed by `--ff`.
+- `next/image` optimises the editorial shop photo. The frame sequence (drawn to `<canvas>`) and
+  CSS `background-image` scenery cannot use `next/image`; those local assets are served from
+  `/public` as-is.
 
 ### The hero sequence
-- A `<canvas>` is pinned for ~5.6 screens of scroll. Scroll progress maps directly to a
-  frame index, so **every one of the 480 frames is used** — no decimation, no skipping.
-- All frames are **preloaded intelligently** (ordered, concurrency-limited, `img.decode()`)
-  behind a branded loader that reports real progress. A nearest-loaded fallback guarantees
-  the canvas is never blank while scrubbing.
-- The index is lightly smoothed on top of Lenis' smoothed scroll for a buttery scrub.
-- Overlay "beats" (headlines) cross-fade and drift with the camera as the frames advance.
+- A `<canvas>` is pinned for ~5.6 screens of scroll. Scroll progress maps directly to a frame
+  index, so **every one of the 480 frames is used** — no decimation, no skipping.
+- Frames are **preloaded intelligently** (ordered, concurrency-limited, `img.decode()`) behind a
+  branded loader with real progress; a nearest-loaded fallback keeps the canvas never-blank.
+- Overlay "beats" cross-fade and drift with the camera as the frames advance.
 
-Scroll **down** advances the cinematic (frame 1 → 480); scroll **up** reverses it. To invert
-that mapping, change one line in `updateSequence()` (`heroProgress` → `1 - heroProgress`).
+### Every section, its own visual language
+- **Story** — a horizontal documentary timeline (foreground/midground/background parallax).
+- **Coaching** — letterboxed full-screen portrait scenes with film-cut wipe transitions.
+- **Classes** — four worlds revealed one at a time; Cardio uses an on-screen-only motion video.
+- **Forge** — a scroll-driven Three.js kettlebell: rotation, orbiting light, evolving shadow,
+  reflections building on a glossy floor, with large typography orbiting the object.
+- **Locations** — a cinematic atlas: full-bleed imagery, colossal ghost typography, a living
+  constellation navigator with layered parallax and premium switching.
+- **Shop** — an editorial magazine spread. **Gift Vouchers** — a luxury 3D-tilt gift card.
 
-### Every section, its own visual language (no reused templates)
-- **Story** (`StoryReel`, `.reel`) — a **horizontal documentary timeline**: vertical scroll
-  drives a sideways camera pan through chapters with foreground/midground/background parallax
-  (subtitle → ghost numeral → image), a timeline rail with year markers, film-subtitle captions.
-- **Coaching** (`CoachScenes`, `.coaches`) — **letterboxed full-screen portrait scenes** with
-  **film-cut wipe** transitions, a unique lighting mood/accent per coach, camera-drift + a
-  hover focus-zoom, a side index rail and cinematic bars. No cards, no grid.
-- **Classes** (`CineSection`, `.cine`) — four worlds revealed one at a time; Cardio uses a
-  **motion video** background that plays only while on screen. *(Unchanged / approved.)*
-- **Shop** (`.mag`) — an **editorial magazine spread**: masthead metadata, an N°01 index,
-  a hero object, a drop-cap column and an overlapping display headline.
-- **Gift Vouchers** (`initVoucher`, `.voucher`) — a **luxury gift-card product experience**:
-  a 3D-tilt card with a gold shine sweep, a live denomination selector and emotional copy.
-
-The pinned film engine (`CineSection`) now powers Classes only; Story and Coaching each have
-their own dedicated controller so no two sections share layout logic.
-
-### The HUD (header)
-Not a navbar — a floating, glass, adaptive interface: a logo pill, a **chapter indicator**
-that morphs as you move through the film (`00 Prologue → 01 The Story → …`), and a menu
-trigger that opens a fullscreen interactive layer. It lifts away on scroll-down, returns on
-scroll-up, and frosts into glass once you leave the hero.
-
-### Everything else
-- **Refined hero** — the image sequence with minimal, film-like title overlays (small,
-  elegant, lots of negative space) that drift with the camera.
-- **Split-text reveals** (chars / words / measured lines) gated on `document.fonts.ready` so
-  line-breaks are measured against the final Montserrat metrics, and re-split on resize.
-- **Reveals / counters** via `IntersectionObserver`; **parallax** and **magnetic** buttons
-  run in a single rAF loop. Uses the clean default system cursor.
-- **Interactive locations**: hovering a branch morphs the background and expands its details.
-- Fully **responsive** (fullscreen mobile menu) and respects **`prefers-reduced-motion`**
-  (static hero + static first scene of each section, no smooth-scroll).
+### The HUD, and everything else
+- A floating, glass, adaptive HUD with a morphing chapter indicator and a fullscreen menu.
+- Split-text reveals gated on `document.fonts.ready`; `IntersectionObserver` reveals; parallax
+  and magnetic buttons in a single rAF loop; interactive locations.
+- Fully responsive and respects **`prefers-reduced-motion`** (static hero + first scenes).
 
 ## Brand
 Black `#000` · Gold `#FDD630` · Montserrat · sharp-cornered buttons — per `public/Branding.txt`.
