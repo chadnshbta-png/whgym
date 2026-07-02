@@ -17,6 +17,9 @@ export {}; // mark as an ES module (self-initialises via init() below)
    ========================================================= */
 
 const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// phones only — desktop/tablet (> 680px) are unaffected. Lightens the WebGL
+// scene (lower render resolution + smaller shadow map) for smoother mobile FPS.
+const IS_MOBILE = window.innerWidth <= 680;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
@@ -75,7 +78,7 @@ async function buildScene() {
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     if (!renderer.getContext()) throw new Error('no webgl');
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -117,7 +120,7 @@ async function buildScene() {
     scene.add(new THREE.HemisphereLight(0xbfc6ff, 0x080808, 0.45));
     keyLight = new THREE.DirectionalLight(0xffffff, 2.5);
     keyLight.position.set(3, 5, 4); keyLight.castShadow = true;
-    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.mapSize.set(IS_MOBILE ? 512 : 1024, IS_MOBILE ? 512 : 1024);
     keyLight.shadow.camera.near = 1; keyLight.shadow.camera.far = 22;
     keyLight.shadow.camera.left = -4; keyLight.shadow.camera.right = 4;
     keyLight.shadow.camera.top = 4; keyLight.shadow.camera.bottom = -4;
